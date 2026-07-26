@@ -1,0 +1,58 @@
+{
+  "key": "demo",
+  "name": "Podium demo",
+  "slides": 9,
+  "pptx": {
+    "file": "deck.pptx",
+    "bytes": 292193
+  },
+  "pptxError": null,
+  "renderErrorSlides": [],
+  "screenshots": [
+    {
+      "file": "slide-01.png",
+      "bytes": 27017,
+      "renderOk": true
+    },
+    {
+      "file": "slide-02.png",
+      "bytes": 72797,
+      "renderOk": true
+    },
+    {
+      "file": "slide-03.png",
+      "bytes": 73722,
+      "renderOk": true
+    },
+    {
+      "file": "slide-04.png",
+      "bytes": 60743,
+      "renderOk": true
+    },
+    {
+      "file": "slide-05.png",
+      "bytes": 69770,
+      "renderOk": true
+    },
+    {
+      "file": "slide-06.png",
+      "bytes": 62452,
+      "renderOk": true
+    },
+    {
+      "file": "slide-07.png",
+      "bytes": 24348,
+      "renderOk": true
+    },
+    {
+      "file": "slide-08.png",
+      "bytes": 67009,
+      "renderOk": true
+    },
+    {
+      "file": "slide-09.png",
+      "bytes": 65891,
+      "renderOk": true
+    }
+  ]
+}

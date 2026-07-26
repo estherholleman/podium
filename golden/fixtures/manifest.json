@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-07-26T16:40:10.745Z",
+  "generator": "podium-pptx headless core (src/node/core.mjs)",
+  "baseUrl": "http://localhost:5173",
+  "viewport": {
+    "w": 1280,
+    "h": 720
+  },
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+  "node": "v22.18.0",
+  "deckCount": 2,
+  "totalSlides": 11,
+  "decks": [
+    {
+      "key": "demo",
+      "name": "Podium demo",
+      "slides": 9,
+      "pptx": true,
+      "renderErrorSlides": []
+    },
+    {
+      "key": "engine-primitives",
+      "name": "Engine primitives",
+      "slides": 2,
+      "pptx": true,
+      "renderErrorSlides": []
+    }
+  ],
+  "knownIssues": []
+}

@@ -1,0 +1,23 @@
+{
+  "key": "engine-primitives",
+  "name": "Engine primitives",
+  "slides": 2,
+  "pptx": {
+    "file": "deck.pptx",
+    "bytes": 78277
+  },
+  "pptxError": null,
+  "renderErrorSlides": [],
+  "screenshots": [
+    {
+      "file": "slide-01.png",
+      "bytes": 62466,
+      "renderOk": true
+    },
+    {
+      "file": "slide-02.png",
+      "bytes": 62012,
+      "renderOk": true
+    }
+  ]
+}
