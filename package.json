@@ -4,6 +4,15 @@
   "description": "Build slide decks as declarative JavaScript, preview them live in the browser, export real editable PowerPoint files. Designed so AI agents can write your slides.",
   "type": "module",
   "license": "MIT",
+  "author": "Esther Holleman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/estherholleman/podium.git"
+  },
+  "homepage": "https://github.com/estherholleman/podium#readme",
+  "bugs": {
+    "url": "https://github.com/estherholleman/podium/issues"
+  },
   "bin": {
     "podium-pptx": "bin/podium-pptx.mjs"
   },
