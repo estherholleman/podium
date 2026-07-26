@@ -1,0 +1,53 @@
+{
+  "name": "podium-pptx",
+  "version": "0.1.0",
+  "description": "Build slide decks as declarative JavaScript, preview them live in the browser, export real editable PowerPoint files. Designed so AI agents can write your slides.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "podium-pptx": "bin/podium-pptx.mjs"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./node": "./src/node/core.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "index.html",
+    "headless.html"
+  ],
+  "scripts": {
+    "dev": "node bin/podium-pptx.mjs dev",
+    "export": "node bin/podium-pptx.mjs export",
+    "golden:capture": "node bin/podium-pptx.mjs export --all --out golden/fixtures --quiet",
+    "golden:compare": "node golden/compare.mjs"
+  },
+  "keywords": [
+    "pptx",
+    "powerpoint",
+    "presentation",
+    "slides",
+    "slide-deck",
+    "react",
+    "pptxgenjs",
+    "ai",
+    "agents"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "lucide-react": "^0.574.0",
+    "playwright": "^1.50.0",
+    "pptxgenjs": "^4.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.7"
+  },
+  "devDependencies": {
+    "jszip": "^3.10.1"
+  }
+}
