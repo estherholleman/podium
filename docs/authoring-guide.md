@@ -1,7 +1,7 @@
 # Podium Slide Authoring Guide
 
-How to build slides with podium-pptx. Read this before writing your first slide —
-it is written to be read by humans and to be pasted into an AI agent's context.
+How to build slides with podium-pptx. Read this before writing your first
+slide, or paste it straight into an AI agent's context.
 
 ## Coordinate System
 

@@ -14,7 +14,7 @@ export default {
         y: 0.5,
         items: [
           "title, content, section, twoColumn, table, comparison, cardGrid",
-          "One object of props in — a finished slide out",
+          "One object of props in, a finished slide out",
           "Consistent margins and typography for free",
         ],
         fontSize: 11.5, color: "6B6B6B", lineHeight: 1.45,

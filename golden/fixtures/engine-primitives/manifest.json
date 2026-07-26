@@ -4,19 +4,19 @@
   "slides": 2,
   "pptx": {
     "file": "deck.pptx",
-    "bytes": 78277
+    "bytes": 78272
   },
   "pptxError": null,
   "renderErrorSlides": [],
   "screenshots": [
     {
       "file": "slide-01.png",
-      "bytes": 62466,
+      "bytes": 62497,
       "renderOk": true
     },
     {
       "file": "slide-02.png",
-      "bytes": 62012,
+      "bytes": 62519,
       "renderOk": true
     }
   ]

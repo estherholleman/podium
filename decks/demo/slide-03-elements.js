@@ -6,11 +6,11 @@ export default {
   layout: "cardGrid",
   layoutProps: {
     title: "Nine element types",
-    subtitle: "Everything on a slide is one of these — each renders in the browser AND as a native PPTX object.",
+    subtitle: "Every element type renders twice: in the browser preview and as a native PPTX object.",
     columns: [5, 4],
     cards: [
       { icon: "Type", title: "text", description: "Rich text: size, weight, color, alignment, line height" },
-      { icon: "Square", title: "shape", description: "Rects, lines, ellipses — fills, borders, dashes" },
+      { icon: "Square", title: "shape", description: "Rects, lines and ellipses with fills, borders and dashes" },
       { icon: "List", title: "list", description: "Bulleted lists that stay real lists in PowerPoint" },
       { icon: "Table", title: "table", description: "Real PPTX tables with per-cell styling" },
       { icon: "Sparkles", title: "icon", description: "Any lucide icon, exported as vector SVG" },

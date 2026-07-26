@@ -21,9 +21,9 @@ export default {
         x: 0.75, y: 1.35, w: 8.5,
         items: [
           "Create decks/my-deck/index.js exporting an array of slide objects",
-          "podium-pptx dev — preview in the browser, edits hot-reload",
-          "podium-pptx export --deck my-deck --pptx out.pptx — a real .pptx, every text box editable",
-          "Slides are data, not drawings — which is why an AI agent can write them for you",
+          "Run podium-pptx dev to preview in the browser; edits hot-reload",
+          "Run podium-pptx export --deck my-deck --pptx out.pptx to get a .pptx with every text box editable",
+          "Because slides are plain data, an AI agent can write them for you",
         ],
         fontSize: 12.5, color: "6B6B6B", lineHeight: 1.5,
       },

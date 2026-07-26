@@ -5,7 +5,7 @@ export default {
   layout: "table",
   layoutProps: {
     title: "The seven layout presets",
-    subtitle: "This table is itself the table preset — and a real, editable table in the exported file.",
+    subtitle: "This table is built with the table preset and stays a real, editable table in the exported file.",
     compact: true,
     headers: ["Preset", "Best for", "Key props"],
     rows: [

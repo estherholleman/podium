@@ -6,6 +6,6 @@ export default {
   layoutProps: {
     title: "Podium",
     subtitle:
-      "Slide decks as declarative JavaScript.\nPreview live in the browser — export real, editable PowerPoint.",
+      "Slide decks as declarative JavaScript.\nPreview live in the browser, then export real, editable PowerPoint.",
   },
 };

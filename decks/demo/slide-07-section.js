@@ -6,6 +6,6 @@ export default {
   layoutProps: {
     section: "Under the hood",
     title: "The export pipeline",
-    subtitle: "Why the output is a real presentation, not a picture of one",
+    subtitle: "Why the export opens as a fully editable presentation",
   },
 };

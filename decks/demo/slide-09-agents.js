@@ -9,15 +9,15 @@ export default {
   layout: "content",
   layoutProps: {
     title: "Why this is built for AI",
-    subtitle: "A slide is a data structure — and models are very good at writing data structures.",
+    subtitle: "A slide is a data structure, and models are very good at writing data structures.",
     bodyElements: [
       {
         type: "list",
         x: 0.75, y: 0.3, w: 8.5,
         items: [
-          "No GUI to drive, no pixels to guess: an agent writes the same JS objects you just saw",
+          "Agents skip the GUI entirely and write the same JS objects you just saw",
           "The dev server gives instant visual feedback; the CLI gives scriptable export",
-          "docs/authoring-guide.md is written to be read by humans AND pasted into an agent's context",
+          "docs/authoring-guide.md is written to be pasted into an agent's context",
         ],
         fontSize: 12.5, color: t.warmGray, lineHeight: 1.5,
       },

@@ -29,7 +29,7 @@ export default {
     { type: "text", x: 0.75, y: 0.45, w: 8.5, content: "Measure, then generate",
       fontSize: 28, fontWeight: 700, color: t.primary, lineHeight: 1.2 },
     { type: "text", x: 0.75, y: 1.0, w: 8.5,
-      content: "The browser is the layout engine. What you export is what you previewed — this diagram is stacks + paths, no preset.",
+      content: "The browser is the layout engine, so what you export is what you previewed. This diagram is hand-built from stacks and paths.",
       fontSize: 12, color: t.warmGray, lineHeight: 1.4 },
 
     ...boxes.map((b) => ({
@@ -46,7 +46,7 @@ export default {
     arrow(6.23),
 
     { type: "text", x: 0.75, y: 4.15, w: 8.5,
-      content: "Because measurement happens on the real render, text never overflows its box in the export — what fits in the preview fits in PowerPoint.",
+      content: "Because measurement happens on the real render, what fits in the preview also fits in PowerPoint.",
       fontSize: 11, color: t.muted, fontStyle: "italic", lineHeight: 1.45 },
   ],
 };

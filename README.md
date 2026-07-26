@@ -25,15 +25,15 @@ npx podium-pptx export --deck hello --pptx out.pptx  # real .pptx out
 ## Why
 
 Slide tools make you draw. Podium makes you **describe**: a slide is a tree of
-data — text, shapes, tables, icons, flexbox-style stacks — rendered by React for
+data (text, shapes, tables, icons, flexbox-style stacks) rendered by React for
 preview and rebuilt as native PowerPoint objects on export. That gives you three
-things drawing can't:
+things:
 
 - **Decks that regenerate.** Data-backed decks (scorecards, dashboards, status
   reports) rebuild themselves when the data changes.
-- **Real PPTX out.** Not a PDF, not screenshots: every text box, table and shape
-  in the export is editable in PowerPoint. Podium builds the structured 90%, you
-  hand-polish the rest in PowerPoint if you want.
+- **Real PPTX out.** Every text box, table and shape in the export is editable
+  in PowerPoint. Podium builds the structured 90% and you hand-polish the rest
+  in PowerPoint if you want.
 - **AI-writable slides.** A slide is a data structure, and models are very good
   at writing data structures. Point a coding agent at
   [docs/authoring-guide.md](docs/authoring-guide.md), describe your deck, review
@@ -66,7 +66,7 @@ exports.
 
 ## Exporting
 
-Export runs headless — it needs Playwright's Chromium once:
+Export runs headless and needs Playwright's Chromium once:
 
 ```bash
 npx playwright install chromium
@@ -102,8 +102,9 @@ Details in [docs/architecture.md](docs/architecture.md).
 ## Writing slides
 
 The full element API (9 element types, 7 layout presets, patterns, gotchas) is
-in **[docs/authoring-guide.md](docs/authoring-guide.md)** — written to be read
-by humans and pasted into an AI agent's context.
+in **[docs/authoring-guide.md](docs/authoring-guide.md)**, written to be pasted
+straight into an AI agent's context. It ships inside the package, so in a
+consumer repo it lives at `node_modules/podium-pptx/docs/authoring-guide.md`.
 
 ## For AI agents
 
@@ -113,8 +114,8 @@ a `--json` flag. The intended loop:
 
 1. The agent reads `node_modules/podium-pptx/docs/authoring-guide.md`
    (shipped in the package) and writes deck files under `decks/`.
-2. `npx podium-pptx export --deck X --png out/` gives the agent per-slide PNGs —
-   its eyes — to review and iterate on its own output.
+2. `npx podium-pptx export --deck X --png out/` gives the agent per-slide PNGs
+   to review, so it can iterate on its own output.
 3. `npx podium-pptx export --deck X --pptx out.pptx` produces the deliverable.
 
 If you use an agent harness with reusable instructions (Claude Code skills,

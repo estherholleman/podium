@@ -22,7 +22,7 @@ const VERSION = require("../package.json").version;
 function usage(msg) {
   if (msg) console.error(`error: ${msg}\n`);
   console.error(
-    `podium-pptx v${VERSION} — declarative slide decks: preview in the browser, export real PPTX
+    `podium-pptx v${VERSION} · declarative slide decks: preview in the browser, export real PPTX
 
 usage:
   podium-pptx init [--decks <dir>]
@@ -43,7 +43,9 @@ options:
   --json             machine-readable result on stdout
   --quiet            suppress progress logging
 
-The export commands need Playwright's Chromium (one-time: npx playwright install chromium).`
+The export commands need Playwright's Chromium (one-time: npx playwright install chromium).
+The full slide API is in docs/authoring-guide.md inside this package; paste it
+into your AI agent's context to have it write decks for you.`
   );
   process.exit(msg ? 2 : 0);
 }
@@ -104,14 +106,14 @@ const STARTER_DECK = `// Your first podium deck. One deck = one folder under dec
 import { theme, resolveSlide } from "podium-pptx";
 
 export const name = "Hello Podium";
-export const description = "Starter deck — edit decks/hello/index.js and watch it hot-reload";
+export const description = "Starter deck: edit decks/hello/index.js and watch it hot-reload";
 
 const title = {
   id: "title",
   layout: "title",
   layoutProps: {
     title: "Hello Podium",
-    subtitle: "This slide is a JavaScript object.\\nEdit decks/hello/index.js and save — the preview reloads.",
+    subtitle: "This slide is a JavaScript object.\\nEdit decks/hello/index.js and save; the preview reloads.",
   },
 };
 
@@ -120,7 +122,7 @@ const next = {
   layout: "content",
   layoutProps: {
     title: "Next steps",
-    subtitle: "Slides are data — write them yourself, or have an AI agent write them.",
+    subtitle: "Slides are data: write them yourself, or have an AI agent write them.",
     bodyElements: [
       {
         type: "list",
@@ -144,7 +146,7 @@ async function cmdInit(o) {
   const decksDir = o.decksDir ?? resolve(process.cwd(), "decks");
   const deckDir = join(decksDir, "hello");
   const entry = join(deckDir, "index.js");
-  if (existsSync(entry)) usage(`${relative(process.cwd(), entry)} already exists — edit it, or copy the folder to start a second deck`);
+  if (existsSync(entry)) usage(`${relative(process.cwd(), entry)} already exists; edit it, or copy the folder to start a second deck`);
   mkdirSync(deckDir, { recursive: true });
   writeFileSync(entry, STARTER_DECK);
 
@@ -159,11 +161,11 @@ next steps:
   npx podium-pptx dev          # live preview with hot reload
   npx podium-pptx export --deck hello --pptx out/hello.pptx
 
-writing slides (humans AND ai agents):
+the slide API (paste it into your AI agent's context):
   ${guide}
 
-working with a coding agent? paste that guide into its context (or tell it the
-path) and describe the deck you want — slides are plain data structures.`);
+working with a coding agent? give it that guide (or just the path) and describe
+the deck you want; slides are plain data structures.`);
 }
 
 async function cmdDev(o) {
@@ -210,7 +212,7 @@ async function cmdExport(o) {
         log(
           `  png  -> ${o.png} (${res.png.length} slides)` +
             (res.renderErrorSlides.length
-              ? ` — blank/render-error slides: ${res.renderErrorSlides.join(", ")}`
+              ? `; blank/render-error slides: ${res.renderErrorSlides.join(", ")}`
               : "")
         );
       }

@@ -21,7 +21,7 @@ export default {
     { type: "text", x: 0.5, y: 0.3, w: 9, content: "Full borders on stacks",
       fontSize: 22, fontWeight: 800, color: C.ink, lineHeight: 1 },
     { type: "text", x: 0.5, y: 0.74, w: 9,
-      content: "stroke / strokeW / dash — the same border contract as rects, in both render paths",
+      content: "stroke / strokeW / dash, the same border contract as rects, in both render paths",
       fontSize: 10, color: C.muted, lineHeight: 1.2 },
 
     // A · full solid border, no fill
@@ -58,7 +58,7 @@ export default {
         { type: "stack", w: 4.14, fill: C.tealTint, stroke: C.teal, strokeW: 1, dash: "dash",
           borderRadius: 0.06, padding: 0.12, gap: 0.04,
           children: [
-            { type: "text", content: "Inner stack — its own dashed border", fontSize: 9, fontWeight: 700, color: C.teal, lineHeight: 1.1 },
+            { type: "text", content: "Inner stack with its own dashed border", fontSize: 9, fontWeight: 700, color: C.teal, lineHeight: 1.1 },
             { type: "text", content: "each nesting level gets its own border shape in the PPTX flatten", fontSize: 8, color: C.muted, lineHeight: 1.2 },
           ] },
       ] },

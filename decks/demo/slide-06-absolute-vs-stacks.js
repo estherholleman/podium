@@ -16,6 +16,6 @@ export default {
       { left: "What you type is what you get", right: "Measured in the browser, then flattened" },
     ],
     bridge:
-      "Both end up as absolute coordinates in the PPTX — stacks are measured in the browser first, then flattened.",
+      "Both end up as absolute coordinates in the PPTX: stacks are measured in the browser first, then flattened.",
   },
 };

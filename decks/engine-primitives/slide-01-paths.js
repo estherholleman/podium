@@ -24,7 +24,7 @@ export default {
     { type: "text", x: LX, y: 0.3, w: 9, content: "Path primitive",
       fontSize: 22, fontWeight: 800, color: C.ink, lineHeight: 1 },
     { type: "text", x: LX, y: 0.74, w: 9,
-      content: "Bézier curves, polylines and arrowheads — one geometry, two render paths (SVG + PPTX custGeom)",
+      content: "Bézier curves, polylines and arrowheads: one geometry, two render paths (SVG + PPTX custGeom)",
       fontSize: 10, color: C.muted, lineHeight: 1.2 },
 
     // 1 · cubic Bézier + end arrowhead
