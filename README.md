@@ -56,8 +56,7 @@ exercises paths and stack borders.
 
 ```bash
 npm install podium-pptx
-mkdir -p decks/my-deck
-# write decks/my-deck/index.js (see the snippet above, or copy decks/demo/)
+npx podium-pptx init    # scaffolds decks/hello/ with a starter deck + next steps
 npx podium-pptx dev
 ```
 
@@ -105,6 +104,22 @@ Details in [docs/architecture.md](docs/architecture.md).
 The full element API (9 element types, 7 layout presets, patterns, gotchas) is
 in **[docs/authoring-guide.md](docs/authoring-guide.md)** — written to be read
 by humans and pasted into an AI agent's context.
+
+## For AI agents
+
+Podium is designed to be driven by coding agents: slides are plain data
+structures, the CLI is scriptable, and every command that produces results has
+a `--json` flag. The intended loop:
+
+1. The agent reads `node_modules/podium-pptx/docs/authoring-guide.md`
+   (shipped in the package) and writes deck files under `decks/`.
+2. `npx podium-pptx export --deck X --png out/` gives the agent per-slide PNGs —
+   its eyes — to review and iterate on its own output.
+3. `npx podium-pptx export --deck X --pptx out.pptx` produces the deliverable.
+
+If you use an agent harness with reusable instructions (Claude Code skills,
+Cursor rules, AGENTS.md), point one at the authoring guide so every session
+knows the element API without being told.
 
 ## Theming
 

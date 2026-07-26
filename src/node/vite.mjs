@@ -98,8 +98,10 @@ export function podiumViteConfig({ decksDir, port } = {}) {
     },
     server: {
       port: port ?? 5173,
-      // The decks dir usually lives outside the package root — allow serving it.
-      fs: { allow: [PACKAGE_ROOT, absDecks] },
+      // The decks dir and the consumer repo (its node_modules serves react &co
+      // when the package is installed as a dependency) live outside the package
+      // root — allow serving both.
+      fs: { allow: [PACKAGE_ROOT, absDecks, process.cwd()] },
     },
   };
 }

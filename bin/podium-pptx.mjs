@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // podium-pptx CLI — preview and export decks from the current repo.
 //
+//   podium-pptx init [--decks <dir>]                 scaffold a starter deck
 //   podium-pptx dev [--decks <dir>] [--port <n>]     dev server with hot reload
 //   podium-pptx list [--decks <dir>]                 list discovered decks
 //   podium-pptx export --deck <key> --pptx out.pptx  export one deck to PPTX
@@ -11,7 +12,9 @@
 // index.js exporting `slides` (and optionally name/description/theme) is a deck.
 
 import { createRequire } from "node:module";
-import { resolve } from "node:path";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const VERSION = require("../package.json").version;
@@ -22,6 +25,7 @@ function usage(msg) {
     `podium-pptx v${VERSION} — declarative slide decks: preview in the browser, export real PPTX
 
 usage:
+  podium-pptx init [--decks <dir>]
   podium-pptx dev  [--decks <dir>] [--port <n>]
   podium-pptx list [--decks <dir>] [--json]
   podium-pptx export (--deck <key> [--deck <key> ...] | --all)
@@ -78,8 +82,8 @@ function parseArgs(argv) {
   }
   o.cmd = positional[0] ?? null;
   if (positional.length > 1) usage(`unexpected argument: ${positional[1]}`);
-  if (!o.cmd) usage("no command: use dev, list, or export");
-  if (!["dev", "list", "export"].includes(o.cmd)) usage(`unknown command: ${o.cmd}`);
+  if (!o.cmd) usage("no command: use init, dev, list, or export");
+  if (!["init", "dev", "list", "export"].includes(o.cmd)) usage(`unknown command: ${o.cmd}`);
   if (o.cmd === "export") {
     if (!o.all && !o.decks.length) usage("nothing to export: pass --deck <key> or --all");
     if (o.all && o.decks.length) usage("--all and --deck are mutually exclusive");
@@ -88,6 +92,78 @@ function parseArgs(argv) {
     if (!o.pptx && !o.png && !o.out) usage("no output requested: pass --pptx, --png, and/or --out");
   }
   return o;
+}
+
+const STARTER_DECK = `// Your first podium deck. One deck = one folder under decks/ with an index.js
+// exporting \`slides\`. Preview it:   npx podium-pptx dev
+// Export it:                        npx podium-pptx export --deck hello --pptx out/hello.pptx
+//
+// The full element API (9 element types, 7 layout presets, patterns, gotchas)
+// lives in the authoring guide — readable for you, and written to be pasted
+// into an AI agent's context: node_modules/podium-pptx/docs/authoring-guide.md
+import { theme, resolveSlide } from "podium-pptx";
+
+export const name = "Hello Podium";
+export const description = "Starter deck — edit decks/hello/index.js and watch it hot-reload";
+
+const title = {
+  id: "title",
+  layout: "title",
+  layoutProps: {
+    title: "Hello Podium",
+    subtitle: "This slide is a JavaScript object.\\nEdit decks/hello/index.js and save — the preview reloads.",
+  },
+};
+
+const next = {
+  id: "next-steps",
+  layout: "content",
+  layoutProps: {
+    title: "Next steps",
+    subtitle: "Slides are data — write them yourself, or have an AI agent write them.",
+    bodyElements: [
+      {
+        type: "list",
+        x: 0.75, y: 0.3, w: 8.5,
+        items: [
+          "Add a slide: append an object to the slides array below",
+          "Try a raw-elements slide: swap layout/layoutProps for an elements: [] array",
+          "Read the API: node_modules/podium-pptx/docs/authoring-guide.md",
+          "Export real PowerPoint: npx podium-pptx export --deck hello --pptx out/hello.pptx",
+        ],
+        fontSize: 12.5, color: theme.colors.warmGray, lineHeight: 1.5,
+      },
+    ],
+  },
+};
+
+export const slides = [title, next].map((s) => resolveSlide(s, theme));
+`;
+
+async function cmdInit(o) {
+  const decksDir = o.decksDir ?? resolve(process.cwd(), "decks");
+  const deckDir = join(decksDir, "hello");
+  const entry = join(deckDir, "index.js");
+  if (existsSync(entry)) usage(`${relative(process.cwd(), entry)} already exists — edit it, or copy the folder to start a second deck`);
+  mkdirSync(deckDir, { recursive: true });
+  writeFileSync(entry, STARTER_DECK);
+
+  // Point at the authoring guide wherever this copy of the package lives —
+  // node_modules for consumers, the repo itself when run from a clone.
+  const pkgRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+  const guide = relative(process.cwd(), join(pkgRoot, "docs", "authoring-guide.md"));
+
+  console.log(`created ${relative(process.cwd(), entry)}
+
+next steps:
+  npx podium-pptx dev          # live preview with hot reload
+  npx podium-pptx export --deck hello --pptx out/hello.pptx
+
+writing slides (humans AND ai agents):
+  ${guide}
+
+working with a coding agent? paste that guide into its context (or tell it the
+path) and describe the deck you want — slides are plain data structures.`);
 }
 
 async function cmdDev(o) {
@@ -166,7 +242,7 @@ async function cmdExport(o) {
 }
 
 const o = parseArgs(process.argv.slice(2));
-const run = { dev: cmdDev, list: cmdList, export: cmdExport }[o.cmd];
+const run = { init: cmdInit, dev: cmdDev, list: cmdList, export: cmdExport }[o.cmd];
 run(o).catch((err) => {
   console.error(String(err?.message || err));
   process.exit(1);
